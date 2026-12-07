@@ -19,7 +19,9 @@ Open and trust the workspace folder. P4 Workbench discovers the client and popul
 
 ## Review a shelf and submit your changes
 
-Compare a shelved revision with your working file before deciding which changes to keep.
+Compare a shelved revision with your working file before deciding which changes to keep. These screenshots use a disposable Perforce depot with sample data.
+
+![Source Control shows a pending Perforce changelist and a side-by-side diff comparing its shelved retry policy with the working copy.](https://github.com/user-attachments/assets/badab0e0-2f1c-4d21-853c-6fbd0519a88f)
 
 1. In **Source Control → Perforce Changelists**, expand **Shelved**. Open a shelf file to compare it with its depot base, or choose **Compare Shelf with Working File** to see how your edits differ.
 2. Choose **Unshelve Selected Files…** to preview and take only the files you need. Choose **Unshelve Entire Changelist…** to include the shelf’s stream specification.
@@ -31,6 +33,8 @@ Use **Find Changelists** to search submitted changes, pending changes or shelves
 
 Select the pencil on a pending changelist to open its full specification, or use **Rename Changelist…** to edit its first line. Saving the specification keeps a local draft. Select **Apply Changes** above the description to update Perforce.
 
+![A pending changelist specification with Apply Changes and Refresh from Perforce above the description.](https://github.com/user-attachments/assets/ad0c9f26-e4a4-4eab-98f4-a6b40598db10)
+
 Select **Refresh from Perforce** above the description, or run **P4 Workbench: Reload Changelist from Server**. This fetches the current server specification and asks before replacing a changed draft.
 
 Pending descriptions in **Source Control** refresh every 30 seconds by default while connected. Window focus and `p4 change` in an integrated terminal with shell integration can also request a check. Set `p4Workbench.changelistDescriptionRefreshInterval` to **0** for event-only checks. Use the Source Control **Refresh** action to update files and shelves too.
@@ -38,6 +42,8 @@ Pending descriptions in **Source Control** refresh every 30 seconds by default w
 ## Trace a line through file history
 
 Open a tracked file and run **P4 Workbench: Open Perforce Time-Lapse**. Drag the revision slider in **Source Control → Perforce Time-Lapse** to see the file at each submitted revision. Select the changelist subject to review the submitted change.
+
+![Perforce Time-Lapse shows the revision slider beside a TypeScript file annotated with its originating changelists.](https://github.com/user-attachments/assets/e617c40d-6866-47bb-9ec7-94721cd70f99)
 
 - Use **Annotate Line** or **Annotate File** to see originating changelists in the editor. Hover a line for its author and depot revision, or choose **Reveal Line Changelist** to open the corresponding change in **Perforce Changelists**.
 - Open **Perforce History** to compare a revision with its predecessor or with your working copy, including unsaved edits. Use **Show File Integration History** for submitted integration records.
