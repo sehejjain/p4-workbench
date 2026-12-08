@@ -635,6 +635,7 @@ exports.run = async function () {
   await require("./workspaceReconcile.cjs").testWorkspaceReconcile(api, cwd);
   await require("./clRevert.cjs").testCLRevert(api, cwd);
   await require("./shelveAndRevert.cjs").testShelveAndRevert(api, cwd);
+  await require("./changelistDiffSearch.cjs").testChangelistDiffSearch(api, cwd);
   token.dispose();
   console.log("P4 Workbench extension host checks passed.");
 };

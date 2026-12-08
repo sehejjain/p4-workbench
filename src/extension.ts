@@ -32,6 +32,7 @@ import { streamMap } from "./streams";
 import { openIntegrationHistory } from "./integrations";
 import { stageIntegration } from "./stageIntegration";
 import { ReviewContext } from "./reviewContext";
+import { ChangeDiffSearch } from "./changeDiffSearch";
 import { localSpec, run, type Row } from "./p4";
 
 export function activate(context: v.ExtensionContext) {
@@ -46,6 +47,7 @@ export function activate(context: v.ExtensionContext) {
   const timeLapse = new TimeLapse(s, h);
   const fileHistory = new FileHistory(s, h);
   const reviewContext = new ReviewContext(s, h);
+  const changeDiffSearch = new ChangeDiffSearch(s);
   const changes = new Views(s, "changes"),
     workspace = new Views(s, "workspace");
   const status = v.window.createStatusBarItem(v.StatusBarAlignment.Left, 30);
@@ -147,6 +149,7 @@ export function activate(context: v.ExtensionContext) {
       h,
     ),
     fileSync,
+    changeDiffSearch,
     v.window.registerFileDecorationProvider(scm),
     connection,
     fileAutomation,
@@ -399,6 +402,7 @@ export function activate(context: v.ExtensionContext) {
     const { id, mode } = targetChange(target);
     return openChangeDiff(s, s.cwd, id, mode);
   });
+  reg("findInChangeDiff", () => changeDiffSearch.find());
   reg("changeFileDiff", openFileDiff.bind(null, s));
   reg("shelfWorking", (target: Item | v.SourceControlResourceState) => {
     const args = target.command?.arguments;
@@ -663,6 +667,7 @@ export function activate(context: v.ExtensionContext) {
     fileSync,
     history: h,
     changeEditor,
+    changeDiffSearch,
     fileHistory,
     timeLapse,
     changes,

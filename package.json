@@ -87,6 +87,12 @@
         "icon": "$(search)"
       },
       {
+        "command": "p4Workbench.findInChangeDiff",
+        "title": "Find in Changelist Diff…",
+        "category": "P4 Workbench",
+        "icon": "$(search)"
+      },
+      {
         "command": "p4Workbench.map",
         "title": "Open Stream Map",
         "category": "P4 Workbench",
@@ -570,6 +576,14 @@
         "icon": "$(eye-closed)"
       }
     ],
+    "keybindings": [
+      {
+        "command": "p4Workbench.findInChangeDiff",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "activeEditor == multiDiffEditor && p4Workbench.changelistDiffActive && !inQuickOpen && !findWidgetVisible"
+      }
+    ],
     "menus": {
       "view/title": [
         {
@@ -742,6 +756,10 @@
       ],
       "commandPalette": [
         {
+          "command": "p4Workbench.findInChangeDiff",
+          "when": "activeEditor == multiDiffEditor && p4Workbench.changelistDiffActive"
+        },
+        {
           "command": "p4Workbench.moveFiles",
           "when": "false"
         },
@@ -887,6 +905,11 @@
         }
       ],
       "editor/title": [
+        {
+          "command": "p4Workbench.findInChangeDiff",
+          "when": "activeEditor == multiDiffEditor && p4Workbench.changelistDiffActive",
+          "group": "navigation@0"
+        },
         {
           "command": "p4Workbench.previous",
           "when": "resourceScheme == p4-revision",
