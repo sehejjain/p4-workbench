@@ -65,7 +65,8 @@ export class Scm implements v.FileDecorationProvider {
   private submitting = new Set<v.SourceControl>();
   constructor(private s: Session) {}
   changeId(group: v.SourceControlResourceGroup) {
-    for (const [id, current] of this.groups) if (current === group) return id;
+    if (this.connectionId === this.s.connectionId)
+      for (const [id, current] of this.groups) if (current === group) return id;
     throw new Error(
       "This changelist is no longer in the active workspace. Refresh Source Control.",
     );
