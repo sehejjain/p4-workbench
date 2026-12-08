@@ -5,7 +5,7 @@ import { TimeLapse } from "./timeLapse";
 import { Connection } from "./connection";
 import { FileAutomation } from "./fileAutomation";
 import { effectiveSettings, inspectSettings } from "./settings";
-import { revertOpened } from "./revertOpened";
+import { revertOpened, shelveAndRevert } from "./revertOpened";
 import { renameChangelist } from "./changelistActions";
 import { History } from "./history";
 import { Views, Item, searchChanges } from "./views";
@@ -359,6 +359,9 @@ export function activate(context: v.ExtensionContext) {
   reg("revertChangelistFiles", (group: v.SourceControlResourceGroup) =>
     revertOpened(s, scm.changeId(group)),
   );
+  reg("shelveAndRevert", (group: v.SourceControlResourceGroup) =>
+    shelveAndRevert(s, scm.changeId(group)),
+  );
   reg("revertOpenedFile", (state: import("./moveFiles").OpenedResource) =>
     revertOpened(s, state?.p4Source?.change, state),
   );
@@ -668,6 +671,7 @@ export function activate(context: v.ExtensionContext) {
     workspaceHub,
     actions,
     revertOpened: revertOpened.bind(null, s),
+    shelveAndRevert: shelveAndRevert.bind(null, s),
     stageIntegration: stageIntegration.bind(null, s, actions),
     scm,
     openReview: review.bind(null, s),

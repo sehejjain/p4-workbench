@@ -29,6 +29,8 @@ Compare a shelved revision with your working file before deciding which changes 
 
 Use **Find Changelists** to search submitted changes, pending changes or shelves. **Open Changelist Details** shows the full description, linked jobs and a filterable file list. Set **Code Review URL** to copy links to your team’s review server.
 
+To set work aside, right-click a numbered pending changelist in **Source Control** and choose **Shelve and Revert…**. Confirm the files to shelve and which existing shelf entries will be replaced. The workspace changes are reverted after Perforce confirms the shelf. Files opened for add stay on disk as untracked files.
+
 ## Edit or reload a changelist description
 
 Select the pencil on a pending changelist to open its full specification, or use **Rename Changelist…** to edit its first line. Saving the specification keeps a local draft. Select **Apply Changes** above the description to update Perforce.

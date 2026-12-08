@@ -540,6 +540,12 @@
         "icon": "$(discard)"
       },
       {
+        "command": "p4Workbench.shelveAndRevert",
+        "title": "Shelve and Revert…",
+        "category": "P4 Workbench",
+        "icon": "$(archive)"
+      },
+      {
         "command": "p4Workbench.revertOpenedFile",
         "title": "Revert File…",
         "category": "P4 Workbench",
@@ -856,6 +862,10 @@
           "when": "false"
         },
         {
+          "command": "p4Workbench.shelveAndRevert",
+          "when": "false"
+        },
+        {
           "command": "p4Workbench.revertOpenedFile",
           "when": "false"
         },
@@ -1160,6 +1170,11 @@
         },
         {
           "command": "p4Workbench.shelve",
+          "when": "scmProvider == p4Workbench && !listMultiSelection && scmResourceGroup != cl-default",
+          "group": "2_change@2"
+        },
+        {
+          "command": "p4Workbench.shelveAndRevert",
           "when": "scmProvider == p4Workbench && !listMultiSelection && scmResourceGroup != cl-default",
           "group": "2_change@2"
         },
