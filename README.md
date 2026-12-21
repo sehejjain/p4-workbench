@@ -39,9 +39,9 @@ Select the pencil on a pending changelist to open its full specification, or use
 
 ![A pending changelist specification with Apply Changes and Refresh from Perforce above the description.](https://github.com/user-attachments/assets/ad0c9f26-e4a4-4eab-98f4-a6b40598db10)
 
-Select **Refresh from Perforce** above the description, or run **P4 Workbench: Reload Changelist from Server**. This fetches the current server specification and asks before replacing a changed draft.
+Select the **Reload Changelist from Server** refresh button in the editor toolbar, choose the same action from the editor’s **…** menu, or select **Refresh from Perforce** above the description. You can also run **P4 Workbench: Reload Changelist from Server** from the Command Palette. This fetches the current server specification and asks before replacing a changed draft.
 
-Pending descriptions in **Source Control** refresh every 30 seconds by default while connected. Window focus and `p4 change` in an integrated terminal with shell integration can also request a check. Set `p4Workbench.changelistDescriptionRefreshInterval` to **0** for event-only checks. Use the Source Control **Refresh** action to update files and shelves too.
+Pending descriptions in **Source Control** refresh every 30 seconds by default while connected. Window focus and `p4 change` in an integrated terminal with shell integration can also request a check. Set `p4Workbench.changelistDescriptionRefreshInterval` to **0** for event-only checks. Use the Source Control **Refresh** button or its **…** menu action to update files and shelves too.
 
 ## Trace a line through file history
 

@@ -2,7 +2,7 @@
   "name": "p4-workbench",
   "displayName": "P4 Workbench",
   "description": "Trace a line, compare revisions, and review Perforce workspaces in VS Code.",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "publisher": "sehejjain",
   "private": true,
   "license": "MIT",
@@ -948,6 +948,11 @@
         {
           "command": "p4Workbench.refreshChangeSpec",
           "when": "resourceLangId == p4-changespec",
+          "group": "navigation@1"
+        },
+        {
+          "command": "p4Workbench.refreshChangeSpec",
+          "when": "resourceLangId == p4-changespec",
           "group": "1_perforce"
         },
         {
@@ -1149,6 +1154,11 @@
         }
       ],
       "scm/title": [
+        {
+          "command": "p4Workbench.refresh",
+          "when": "scmProvider == p4Workbench",
+          "group": "navigation@3"
+        },
         {
           "command": "p4Workbench.refresh",
           "when": "scmProvider == p4Workbench",
