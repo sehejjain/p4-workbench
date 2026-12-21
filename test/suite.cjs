@@ -20,6 +20,30 @@ exports.run = async function () {
     assert.ok(contribution.command.startsWith("p4Workbench."));
     assert.ok(commands.has(contribution.command), contribution.command);
   }
+  const menus = ext.packageJSON.contributes.menus;
+  for (const [menu, command, when] of [
+    ["scm/title", "p4Workbench.refresh", "scmProvider == p4Workbench"],
+    [
+      "editor/title",
+      "p4Workbench.refreshChangeSpec",
+      "resourceLangId == p4-changespec",
+    ],
+  ]) {
+    const refresh = menus[menu].filter((item) => item.command === command);
+    assert.equal(refresh.length, 2, command);
+    assert.ok(
+      refresh.some((item) => /^navigation(?:@|$)/.test(item.group)),
+      command + " toolbar",
+    );
+    assert.ok(
+      refresh.some((item) => /^1_perforce(?:@|$)/.test(item.group)),
+      command + " menu",
+    );
+    assert.ok(
+      refresh.every((item) => item.when === when),
+      command + " visibility",
+    );
+  }
   const file = v.Uri.file(process.env.P4_WORKBENCH_TEST_FILE);
   const cwd = path.dirname(file.fsPath),
     cl = process.env.P4_WORKBENCH_TEST_CL;
